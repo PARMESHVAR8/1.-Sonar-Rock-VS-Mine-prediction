@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sonar Rock vs Mine Prediction</title>
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+        input {
+            width: 70px;
+            margin: 3px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #22c55e;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Sonar Rock vs Mine Prediction</h1>
+
+    <form action="/predict" method="post">
+        {% for i in range(60) %}
+            <input type="text" name="value{{i}}" required>
+        {% endfor %}
+        <br><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    <h2>{{ prediction_text }}</h2>
+
+</body>
+</html>
